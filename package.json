@@ -1,0 +1,39 @@
+{
+  "name": "lumaring-windows",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/chengeight/lumaring-windows",
+  "description": "Luma Ring for Windows — Context-aware radial menu and local file/media/PDF/system utilities",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:native": "powershell -ExecutionPolicy Bypass -File native/build-native.ps1",
+    "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --outdir=dist-electron --external:electron --external:sharp",
+    "build:renderer": "vite build",
+    "build": "npm run build:native && npm run build:electron && npm run build:renderer",
+    "dev": "npm run build:native && npm run build:electron && vite",
+    "start": "electron .",
+    "test": "tsx tests/services.test.ts"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "^2.7.0",
+    "adm-zip": "^0.5.16",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^5.2.133",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sharp": "^0.34.2"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.4",
+    "electron": "^36.3.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
